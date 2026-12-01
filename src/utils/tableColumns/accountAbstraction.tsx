@@ -19,6 +19,9 @@ import {
   Warning,
 } from '@cfxjs/sirius-next-common/dist/components/Icons';
 import { Tooltip } from '@cfxjs/sirius-next-common/dist/components/Tooltip';
+import { useAddressNameMap } from '@cfxjs/sirius-next-common/dist/utils/hooks/useAddressNameMap';
+import { shortenAddress } from '@cfx-kit/dapp-utils/dist/address';
+import { getAddressNameInfo } from '@cfxjs/sirius-next-common/dist/components/AddressContainer/utils';
 
 export const aaHash = {
   title: (
@@ -144,6 +147,65 @@ export const entryPoint = {
   },
 };
 
+const isNativeTransfer = methodId => !methodId || methodId === '0x';
+
+const CallItem = ({ call, index, nameMap }) => {
+  const { method, methodId, to } = call;
+  const nameInfo = getAddressNameInfo(to, nameMap);
+  const target = nameInfo?.alias || shortenAddress(to);
+  const nativeTransfer = isNativeTransfer(methodId);
+  return (
+    <div className="call-item">
+      {index + 1}.
+      {nativeTransfer ? (
+        'Native transfer'
+      ) : method ? (
+        <>
+          {target}.{method}
+        </>
+      ) : (
+        <>
+          Unknown call · {methodId}
+          <br />
+          Target: {target}
+        </>
+      )}
+    </div>
+  );
+};
+const CallsTooltip = ({ method, parsedMethods }) => {
+  const callsCount = parsedMethods.length;
+  const contractCallsCount = parsedMethods.filter(
+    m => !isNativeTransfer(m.methodId),
+  ).length;
+  const decodedCallsCount = parsedMethods.filter(m => !!m.method).length;
+  const isAllDecoded = contractCallsCount === decodedCallsCount;
+  const { data: nameMap } = useAddressNameMap(parsedMethods.map(i => i.to));
+
+  return (
+    <StyledCallsTooltipWrapper>
+      <div className="calls-title">
+        {method} / {callsCount} calls{' '}
+        {isAllDecoded || callsCount === 1
+          ? null
+          : `/ ${decodedCallsCount} decoded`}
+      </div>
+      <div className="call-list">
+        {parsedMethods.map((m, index) => {
+          return (
+            <CallItem key={index} call={m} index={index} nameMap={nameMap} />
+          );
+        })}
+      </div>
+    </StyledCallsTooltipWrapper>
+  );
+};
+const MethodTooltip = ({ method, parsedMethods }) => {
+  const callsCount = parsedMethods.length;
+  if (callsCount === 0) return method;
+  return <CallsTooltip method={method} parsedMethods={parsedMethods} />;
+};
+
 export const method = {
   title: (
     <Translation>
@@ -153,7 +215,7 @@ export const method = {
   dataIndex: 'method',
   key: 'method',
   width: 1,
-  render: value => {
+  render: (value, row) => {
     if (!value || value === '0x') {
       return '--';
     }
@@ -166,12 +228,25 @@ export const method = {
       text = value;
     }
 
+    const parsedMethods = row.parsedMethods ?? [];
+    const callsCount = parsedMethods.length;
+
     return (
       <StyledMethodContainerWrapper>
         <MethodHighlight scope="method" value={text}>
-          <Text tag="span" hoverValue={text}>
-            <StyledMethodWrapper>{text}</StyledMethodWrapper>
-          </Text>
+          <Tooltip
+            title={
+              <MethodTooltip method={text} parsedMethods={parsedMethods} />
+            }
+            className="tooltip-trigger"
+          >
+            <StyledMethodWrapper>
+              <span className="method-name">{text}</span>
+              {callsCount > 0 ? (
+                <span className="calls-count">{callsCount}</span>
+              ) : null}
+            </StyledMethodWrapper>
+          </Tooltip>
         </MethodHighlight>
       </StyledMethodContainerWrapper>
     );
@@ -386,18 +461,61 @@ const StyledMethodContainerWrapper = styled.span`
 const MethodHighlight = styled(ValueHighlight)`
   height: 20px;
   padding: 0;
+  min-width: 0;
+  max-width: 100%;
+  .tooltip-trigger {
+    display: flex;
+    height: 20px;
+    min-width: 0;
+    max-width: 100%;
+  }
 `;
 const StyledMethodWrapper = styled.span`
   background: rgba(171, 172, 181, 0.1);
   border-radius: 10px;
-  padding: 4px 8px;
+  padding: 0 8px;
   font-size: 10px;
   font-weight: 500;
   color: #424a71;
-  line-height: 12px;
-  max-width: 95px;
-  display: inline-block;
-  text-overflow: ellipsis;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
+
+  .method-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .calls-count {
+    border-radius: 10px;
+    background: rgba(155, 158, 172, 0.2);
+    display: flex;
+    flex-shrink: 0;
+    min-width: 16px;
+    height: 16px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+`;
+
+const StyledCallsTooltipWrapper = styled.div`
+  color: #ececec;
+
+  font-size: 12px;
+  font-style: normal;
+  line-height: 20px;
+  .calls-title {
+    font-weight: 500;
+  }
+  .call-item {
+    font-weight: 450;
+  }
 `;
