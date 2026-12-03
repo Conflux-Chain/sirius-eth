@@ -168,6 +168,7 @@
     "**/react-scripts/resolve-url-loader": "5.0.0",
     "**/http-proxy-agent/@tootallnate/once": "2.0.1",
     "**/react-scripts/webpack-dev-server": "5.2.7",
-    "**/webpack-dev-server/webpack-dev-middleware": "7.4.6"
+    "**/webpack-dev-server/webpack-dev-middleware": "7.4.6",
+    "**/sockjs/**/websocket-driver": "0.8.3"
   }
 }
