@@ -185,7 +185,7 @@ const CallsTooltip = ({ method, parsedMethods }) => {
   return (
     <StyledCallsTooltipWrapper>
       <div className="calls-title">
-        {method} / {callsCount} calls{' '}
+        {method} / {callsCount} {callsCount === 1 ? 'call' : 'calls'}{' '}
         {isAllDecoded || callsCount === 1
           ? null
           : `/ ${decodedCallsCount} decoded`}
