@@ -26,7 +26,10 @@ import imgChevronDown from 'images/chevronDown.png';
 import { useGlobalData } from 'utils/hooks/useGlobal';
 import { CreateTxNote } from '../Profile/CreateTxNote';
 
-import { LOCALSTORAGE_KEYS_MAP } from '@cfxjs/sirius-next-common/dist/utils/constants';
+import {
+  LOCALSTORAGE_KEYS_MAP,
+  SIGNATURE_TYPE_MAP,
+} from '@cfxjs/sirius-next-common/dist/utils/constants';
 import { Text } from '@cfxjs/sirius-next-common/dist/components/Text';
 import {
   fromDripToCfx,
@@ -85,6 +88,7 @@ export const Detail = ({
     tokenTransfers,
     cfxTransfers,
     nameMap,
+    pqSignature,
   } = transactionDetail;
   const { data: eventlogs, isLoading: logLoading } = useTxEventLogs(routeHash);
   const [folded, setFolded] = useState(true);
@@ -644,6 +648,15 @@ export const Detail = ({
                     num: _.isNil(transactionIndex) ? '--' : transactionIndex,
                   })}
                 </Text>
+                {pqSignature && (
+                  <Text
+                    className="attribute"
+                    hoverValue={t(translations.toolTip.tx.signatureType)}
+                    tag="span"
+                  >
+                    {SIGNATURE_TYPE_MAP[pqSignature.scheme]}
+                  </Text>
+                )}
               </AttributeWrapper>
             </SkeletonContainer>
           </Description>
