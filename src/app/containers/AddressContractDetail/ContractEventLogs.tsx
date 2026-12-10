@@ -9,6 +9,7 @@ import Button from '@cfxjs/sirius-next-common/dist/components/Button';
 import { StyledTableHeaderWrapper } from '../Transactions/components';
 import { useTranslation } from 'react-i18next';
 import { translations } from 'locales/i18n';
+import type { TopicOption } from '@cfxjs/sirius-next-common/dist/components/EventLog/topicOptions';
 import { ContractEventList } from '@cfxjs/sirius-next-common/dist/components/EventLog/ContractEventList';
 import { useLocation } from 'react-router-dom';
 
@@ -32,7 +33,12 @@ interface Props {
   contractInfo?: any;
 }
 
-const Title = ({ invalidSearch }: { invalidSearch: string | null }) => {
+interface TitleProps {
+  invalidSearch: string | null;
+  topicOptions: TopicOption[];
+}
+
+const Title = ({ invalidSearch, topicOptions }: TitleProps) => {
   const { t } = useTranslation();
   const [fold, setFold] = useState(invalidSearch === null);
   useEffect(() => {
@@ -53,7 +59,7 @@ const Title = ({ invalidSearch }: { invalidSearch: string | null }) => {
       </div>
       {fold ? null : (
         <div className="table-header-bottom">
-          <AdvancedSearchForm {...searchOptions} />
+          <AdvancedSearchForm {...searchOptions} topicOptions={topicOptions} />
         </div>
       )}
     </StyledTableHeaderWrapper>
@@ -83,7 +89,12 @@ export const ContractEventLogs = ({ address, contractInfo }: Props) => {
       columns={columns}
       address={address}
       contractInfo={contractInfo}
-      title={valid => <Title invalidSearch={valid ? null : search} />}
+      title={(valid, topicOptions) => (
+        <Title
+          invalidSearch={valid ? null : search}
+          topicOptions={topicOptions}
+        />
+      )}
     />
   );
 };
