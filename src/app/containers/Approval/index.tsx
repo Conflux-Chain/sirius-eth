@@ -28,7 +28,6 @@ import { NFTPreview } from 'app/components/NFTPreview/Loadable';
 import { Link } from '@cfxjs/sirius-next-common/dist/components/Link';
 import { TxnStatusModal } from 'app/components/ConnectWallet/TxnStatusModal';
 import { useGlobalData } from 'utils/hooks/useGlobal';
-import aaa from '@conflux-dev/conflux-address-js';
 import {
   convertCheckSum,
   isAddressEqual,
@@ -38,9 +37,6 @@ import { CFXToDecode } from 'utils/constants';
 const { abi: ERC20ABI } = ERC20Artifact;
 const { abi: ERC721ABI } = ERC721Artifact;
 const { abi: ERC1155ABI } = ERC1155Artifact;
-
-// @ts-ignore
-window.aaa = aaa;
 
 const { Search } = Input;
 
