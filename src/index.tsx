@@ -10,7 +10,6 @@ import './polyfills';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import * as serviceWorker from 'serviceWorker';
-import { RecoilRoot } from 'recoil';
 import 'sanitize.css/sanitize.css';
 import '@cfxjs/antd/dist/@cfxjs/antd.css';
 import '@cfxjs/sirius-next-common/dist/uno.css';
@@ -51,11 +50,9 @@ interface Props {
 }
 const ConnectedApp = ({ Component }: Props) => (
   <HelmetProvider>
-    <RecoilRoot>
-      <React.StrictMode>
-        <Component />
-      </React.StrictMode>
-    </RecoilRoot>
+    <React.StrictMode>
+      <Component />
+    </React.StrictMode>
   </HelmetProvider>
 );
 
