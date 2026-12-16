@@ -107,6 +107,7 @@ const TextSelect = styled(Select)`
   border: 1px solid #ccc;
 `;
 const StyledSelectItemWrapper = styled.div`
+  min-height: 2rem;
   margin-bottom: 5px;
   display: flex;
   align-items: center;
