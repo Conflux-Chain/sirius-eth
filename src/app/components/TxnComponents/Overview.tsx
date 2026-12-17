@@ -112,7 +112,7 @@ export const Overview = ({ data }) => {
       <Description
         vertical
         size="tiny"
-        title={t(translations.transaction.nonce)}
+        title={t(translations.transaction.nonce, { num: '' })}
         noBorder
       >
         <Nonce nonce={nonce} position={transactionIndex}></Nonce>
