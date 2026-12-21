@@ -1,12 +1,14 @@
 import * as ESPACE_MAINNET_CONFIG from './espace/mainnet';
 import * as ESPACE_TESTNET_CONFIG from './espace/testnet';
 import * as ESPACE_DEVNET_CONFIG from './espace/devnet';
+import { useEnv } from '@cfxjs/sirius-next-common/dist/store/index';
+import { getInitialNetworkId } from '@cfxjs/sirius-next-common/dist/utils/networkId';
 import { CHAIN_TYPES, NETWORK_TYPES, ENVConfig } from './types';
 
 const DEFAULT_NETWORK_CONFIG = ESPACE_MAINNET_CONFIG;
 let isCustom = false;
 
-const ENV_CONFIG: ENVConfig = (() => {
+const selectedConfig: ENVConfig = (() => {
   if (window.customConfig && typeof window.customConfig === 'object') {
     isCustom = true;
     return window.customConfig as ENVConfig;
@@ -34,12 +36,26 @@ const ENV_CONFIG: ENVConfig = (() => {
   return DEFAULT_NETWORK_CONFIG;
 })();
 
+const ENV_CONFIG: ENVConfig = {
+  ...selectedConfig,
+  ENV_NETWORK_ID: getInitialNetworkId(selectedConfig.ENV_NETWORK_ID),
+};
+
 if (!ENV_CONFIG.ENV_CORE_API_HOST) {
   ENV_CONFIG.ENV_CORE_API_HOST = ENV_CONFIG.ENV_OPEN_API_HOST;
 }
 if (!ENV_CONFIG.ENV_CORE_SCAN_HOST) {
   ENV_CONFIG.ENV_CORE_SCAN_HOST = '';
 }
+
+if (ENV_CONFIG.ENV_WALLET_CONFIG) {
+  ENV_CONFIG.ENV_WALLET_CONFIG = {
+    ...ENV_CONFIG.ENV_WALLET_CONFIG,
+    chainId: ENV_CONFIG.ENV_NETWORK_ID,
+  };
+}
+
+useEnv.getState().SET_ENV_CONFIG(ENV_CONFIG);
 
 export * from './env-constants';
 export * from './types';

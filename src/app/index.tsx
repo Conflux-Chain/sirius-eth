@@ -115,8 +115,8 @@ import moment from 'moment';
 import { ConfigProvider } from '@cfxjs/antd';
 import 'moment/locale/zh-cn';
 
-import ENV_CONFIG_LOCAL, { IS_CONFLUX_FEATURE_ENABLED } from 'env';
-import { useEnv } from '@cfxjs/sirius-next-common/dist/store/index';
+import { IS_CONFLUX_FEATURE_ENABLED } from 'env';
+import { parseNetworkId } from '@cfxjs/sirius-next-common/dist/utils/networkId';
 
 // WebFontLoader.load({
 //   custom: {
@@ -154,7 +154,6 @@ export function App() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language.includes('zh') ? 'zh-cn' : 'en';
   const [loading, setLoading] = useState(true);
-  const { SET_ENV_CONFIG } = useEnv();
 
   moment.locale(lang);
   dayjs.locale(lang);
@@ -174,7 +173,12 @@ export function App() {
   useEffect(() => {
     setLoading(true);
     reqProjectConfig()
-      .then(resp => {
+      .then(response => {
+        const networkId = parseNetworkId(response?.networkId);
+        if (networkId === undefined) {
+          throw new Error('Invalid network ID from frontend config');
+        }
+        const resp = { ...response, networkId };
         delete resp.referer;
         let networks = {
           ...NETWORK_OPTIONS,
@@ -185,7 +189,6 @@ export function App() {
           };
         }
 
-        const networkId = resp?.networkId;
         const md5String = new MD5().update(JSON.stringify(resp)).digest('hex');
 
         if (
@@ -193,16 +196,10 @@ export function App() {
           localStorage.getItem(LOCALSTORAGE_KEYS_MAP.reqProjectConfigMD5) !==
             md5String
         ) {
-          localStorage.setItem(LOCALSTORAGE_KEYS_MAP.networkId, networkId);
-          localStorage.setItem(
-            LOCALSTORAGE_KEYS_MAP.reqProjectConfigMD5,
-            md5String,
-          );
           localStorage.setItem(
             LOCALSTORAGE_KEYS_MAP.contracts,
             JSON.stringify(
-              // @ts-ignore
-              resp?.contracts.reduce(
+              (resp.contracts ?? []).reduce(
                 (prev, curr) => ({
                   ...prev,
                   [curr.key]: curr.address,
@@ -221,20 +218,14 @@ export function App() {
               secondaryBackendAPIHost: resp?.CORE_API_URL,
             }),
           );
-          // contract name tag config, hide for temp
-          // localStorage.setItem(
-          //   LOCALSTORAGE_KEYS_MAP.contractNameTag,
-          //   JSON.stringify(
-          //     // @ts-ignore
-          //     resp?.contracts.reduce(
-          //       (prev, curr) => ({
-          //         ...prev,
-          //         [curr.address]: curr.name,
-          //       }),
-          //       {},
-          //     ),
-          //   ),
-          // );
+          localStorage.setItem(
+            LOCALSTORAGE_KEYS_MAP.networkId,
+            String(networkId),
+          );
+          localStorage.setItem(
+            LOCALSTORAGE_KEYS_MAP.reqProjectConfigMD5,
+            md5String,
+          );
           window.location.reload();
         }
 
@@ -255,11 +246,10 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    SET_ENV_CONFIG(ENV_CONFIG_LOCAL);
     getClientVersion().then(v => {
       console.log('conflux-network-version:', v);
     });
-  }, [SET_ENV_CONFIG]);
+  }, []);
 
   useEffect(() => {
     const key = LOCALSTORAGE_KEYS_MAP.addressLabel;
