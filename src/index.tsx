@@ -6,6 +6,8 @@
  */
 
 import './polyfills';
+// Initialize the network before app modules and wallet providers load.
+import ENV_CONFIG, { IS_TESTNET, IS_MAINNET } from 'env';
 
 import React from 'react';
 import ReactDOM from 'react-dom';
@@ -21,7 +23,6 @@ import { HelmetProvider } from 'react-helmet-async';
 
 // Initialize languages
 import 'locales/i18n';
-import ENV_CONFIG, { IS_TESTNET, IS_MAINNET } from 'env';
 import {
   createWalletConnectProvider,
   register6963Wallet,
