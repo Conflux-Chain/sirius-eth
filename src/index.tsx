@@ -5,13 +5,13 @@
  * code.
  */
 
-// import 'react-app-polyfill/ie11';
-import 'react-app-polyfill/stable';
+import './polyfills';
+// Initialize the network before app modules and wallet providers load.
+import ENV_CONFIG, { IS_TESTNET, IS_MAINNET } from 'env';
 
 import React from 'react';
 import ReactDOM from 'react-dom';
 import * as serviceWorker from 'serviceWorker';
-import { RecoilRoot } from 'recoil';
 import 'sanitize.css/sanitize.css';
 import '@cfxjs/antd/dist/@cfxjs/antd.css';
 import '@cfxjs/sirius-next-common/dist/uno.css';
@@ -23,7 +23,6 @@ import { HelmetProvider } from 'react-helmet-async';
 
 // Initialize languages
 import 'locales/i18n';
-import ENV_CONFIG, { IS_TESTNET, IS_MAINNET } from 'env';
 import {
   createWalletConnectProvider,
   register6963Wallet,
@@ -52,11 +51,9 @@ interface Props {
 }
 const ConnectedApp = ({ Component }: Props) => (
   <HelmetProvider>
-    <RecoilRoot>
-      <React.StrictMode>
-        <Component />
-      </React.StrictMode>
-    </RecoilRoot>
+    <React.StrictMode>
+      <Component />
+    </React.StrictMode>
   </HelmetProvider>
 );
 
@@ -88,7 +85,7 @@ if (module.hot) {
 
 render(App);
 
-const currentVersion = 'v1.10.0';
+const currentVersion = 'v2.0.0';
 
 const brand = `
 ╔═╗┌─┐┌┐┌┌─┐┬  ┬ ┬─┐ ┬  ┌─┐╔═╗┌─┐┌─┐┌─┐┌─┐ ${currentVersion}

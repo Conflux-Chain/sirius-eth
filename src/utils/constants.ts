@@ -1,5 +1,4 @@
 import SDK from 'js-conflux-sdk/dist/js-conflux-sdk.umd.min.js';
-import lodash from 'lodash';
 import ENV_CONFIG, { DOMAIN, IS_STAGE } from 'env';
 import { LOCALSTORAGE_KEYS_MAP } from '@cfxjs/sirius-next-common/dist/utils/constants';
 import {
@@ -23,21 +22,7 @@ interface ContractsType {
   zero: string;
 }
 
-interface ContractNameTagType {
-  [index: string]: string;
-}
-
-export const NETWORK_ID = (() => {
-  let networkId = ENV_CONFIG.ENV_NETWORK_ID;
-  let cacheNetworkId = Number(
-    localStorage.getItem(LOCALSTORAGE_KEYS_MAP.networkId),
-  );
-
-  if (lodash.isFinite(cacheNetworkId)) {
-    networkId = Number(cacheNetworkId);
-  }
-  return networkId;
-})();
+export const NETWORK_ID = ENV_CONFIG.ENV_NETWORK_ID;
 
 export const CONTRACTS: ContractsType = (() => {
   // initial value used for ts check rule

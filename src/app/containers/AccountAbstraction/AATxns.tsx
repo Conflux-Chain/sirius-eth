@@ -21,7 +21,7 @@ export const AATxns = () => {
     addressKeys: keys,
   });
 
-  const columnsWidth = [120, 120, 120, 120, 180, 180, 180, 120, 180];
+  const columnsWidth = [120, 120, 130, 110, 180, 180, 180, 120, 180];
   const columns = [
     accountAbstractionColumns.aaHash,
     {
