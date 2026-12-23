@@ -25,6 +25,7 @@ export const SimulateLogs = ({ logs, isLoading }: Props) => {
           <>
             <div className="eventlog-title-total">
               {t(translations.general.totalRecord, {
+                count: logs.length,
                 total: toThousands(logs.length),
               })}
             </div>
