@@ -62,7 +62,7 @@ export const InternalTxns = ({ hash, from, to, nameMap, isAATx }: Props) => {
           {t(translations.transaction.internalTxnsTip.to)} {toContent()}{' '}
           {t(translations.transaction.internalTxnsTip.produced)}{' '}
           <StyledCountWrapper>{total}</StyledCountWrapper>{' '}
-          {t(translations.transaction.internalTxnsTip.txns)}
+          {t(translations.transaction.internalTxnsTip.txns, { count: total })}
         </div>
         <StyledAdvancedWrapper>
           <div className="advanced-filter">

@@ -18,7 +18,7 @@ export const SimulateTrace = ({
   from,
   to,
   nameMap,
-  total,
+  total = 0,
   list = [],
   isLoading,
 }: {
@@ -78,7 +78,7 @@ export const SimulateTrace = ({
           {t(translations.transaction.internalTxnsTip.to)} {toContent()}{' '}
           {t(translations.transaction.internalTxnsTip.produced)}{' '}
           <StyledCountWrapper>{total}</StyledCountWrapper>{' '}
-          {t(translations.transaction.internalTxnsTip.txns)}
+          {t(translations.transaction.internalTxnsTip.txns, { count: total })}
         </div>
         <StyledAdvancedWrapper>
           <div className="advanced-filter">

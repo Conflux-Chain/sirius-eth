@@ -238,6 +238,7 @@ export const EventLogs = ({ hash, isAATx }: Props) => {
           <>
             <div className="eventlog-title-total">
               {t(translations.general.totalRecord, {
+                count: eventlogs.length,
                 total: toThousands(eventlogs.length),
               })}
             </div>
