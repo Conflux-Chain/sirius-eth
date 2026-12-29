@@ -749,7 +749,6 @@ const Main = styled.div<{ $isShowBanner?: boolean }>`
   min-height: calc(100vh - 260px);
 
   ${media.xl} {
-    padding-top: 106px;
     padding-left: 10px;
     padding-right: 10px;
   }
