@@ -12,8 +12,9 @@ import { StyledLabelWrapper } from './layouts';
 
 const Nametag = ({ address }) => {
   const { t } = useTranslation();
-  const nametags = useNametag([address]);
-  const nametag = nametags[address];
+  const normalizedAddress = address?.toLowerCase?.() ?? '';
+  const nametags = useNametag([normalizedAddress]);
+  const nametag = nametags[normalizedAddress];
   // Older nametag records can return an empty string for labels.
   const labels = Array.isArray(nametag?.labels) ? nametag.labels : [];
   const { label: labelOfNametag } = getLabelInfo(nametag?.nameTag, 'nametag');

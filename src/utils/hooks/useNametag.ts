@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { reqNametag } from 'utils/httpRequest';
-import { formatAddress } from 'utils';
 
 export interface Nametag {
   caution: 0 | 1;
@@ -27,7 +26,7 @@ export const useNametag = (address: string[]) => {
 
         if (keys.length) {
           const newMap = keys.reduce((acc, key) => {
-            acc[formatAddress(key)] = data.map[key];
+            acc[key.toLowerCase()] = data.map[key];
             return acc;
           }, {});
 
