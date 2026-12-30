@@ -19,6 +19,7 @@ import descIcon from 'images/table-desc.svg';
 import verifiedIcon from 'images/nametag/verified.svg';
 import { useSearchParams } from '@cfxjs/sirius-next-common/dist/utils/hooks/useSearchParams';
 import { HolderFilter } from './HolderFilter';
+import Nametag from '../AddressContractDetail/Nametag';
 
 // import { useGlobal } from 'utils/hooks/useGlobal';
 
@@ -105,7 +106,7 @@ export function TokenDetail() {
           <HeaderWrap>
             {!data.isCustodianToken ? (
               <img
-                className="img"
+                className="icon"
                 alt="icon"
                 src={data.iconUrl || ICON_DEFAULT_TOKEN}
               />
@@ -120,7 +121,11 @@ export function TokenDetail() {
                   </span>
                 }
               >
-                <img alt="icon" src={data.iconUrl || ICON_DEFAULT_TOKEN} />
+                <img
+                  className="icon"
+                  alt="icon"
+                  src={data.iconUrl || ICON_DEFAULT_TOKEN}
+                />
               </Tooltip>
             )}
             <div className="basic-name">
@@ -138,16 +143,19 @@ export function TokenDetail() {
                     width: '16px',
                     height: '16px',
                   }}
+                  className="icon"
                   alt="status-icon"
-                ></img>
+                />
               </Tooltip>
-            )}
+            )}{' '}
+            <Nametag address={data.address || tokenAddress}></Nametag>
             <DropdownWrapper overlay={menu} trigger={['click']}>
               <span onClick={e => e.preventDefault()}>
                 {t(translations.general.address.more.title)}{' '}
                 <img
                   src={DownIcon}
                   alt={t(translations.general.address.more.title)}
+                  className="icon"
                 />
               </span>
             </DropdownWrapper>
@@ -227,7 +235,7 @@ const HeaderWrap = styled.div`
     flex-wrap: wrap;
   }
 
-  img {
+  img.icon {
     width: 32px;
     height: 32px;
   }
@@ -278,7 +286,7 @@ export const DropdownWrapper = styled(Dropdown)`
   color: #74798c;
   height: 21px;
 
-  img {
+  img.icon {
     width: 11px;
     height: 6px;
     margin-left: 5px;
